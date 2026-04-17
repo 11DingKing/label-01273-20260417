@@ -1,0 +1,67 @@
+# 编译输出
+**/target/
+**/dist/
+**/build/
+**/*.class
+**/*.jar
+**/*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+
+# Node
+**/node_modules/
+**/.npm/
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/.pnpm-debug.log*
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.*
+
+# 日志
+**/logs/
+**/*.log
+
+# 操作系统
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+*~
+
+# 上传文件
+**/uploads/
+**/upload/
+
+# Docker
+docker-compose.override.yml
+
+# Maven
+**/pom.xml.tag
+**/pom.xml.releaseBackup
+**/pom.xml.versionsBackup
+**/pom.xml.next
+**/release.properties
+**/dependency-reduced-pom.xml
+**/buildNumber.properties
+
+# Gradle
+**/.gradle/
+**/gradle-app.setting
+
+# 测试覆盖率
+**/coverage/
+**/*.lcov

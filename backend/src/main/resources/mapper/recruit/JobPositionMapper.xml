@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.recruit.project.recruit.mapper.JobPositionMapper">
+
+    <resultMap type="com.recruit.project.recruit.domain.JobPosition" id="PositionResult">
+        <id property="positionId" column="position_id"/>
+        <result property="companyId" column="company_id"/>
+        <result property="title" column="title"/>
+        <result property="category" column="category"/>
+        <result property="tags" column="tags"/>
+        <result property="salaryRange" column="salary_range"/>
+        <result property="salaryMin" column="salary_min"/>
+        <result property="salaryMax" column="salary_max"/>
+        <result property="city" column="city"/>
+        <result property="address" column="address"/>
+        <result property="educationReq" column="education_req"/>
+        <result property="experienceReq" column="experience_req"/>
+        <result property="description" column="description"/>
+        <result property="requirements" column="requirements"/>
+        <result property="benefits" column="benefits"/>
+        <result property="headcount" column="headcount"/>
+        <result property="status" column="status"/>
+        <result property="viewCount" column="view_count"/>
+        <result property="applyCount" column="apply_count"/>
+        <result property="publishTime" column="publish_time"/>
+        <result property="deadline" column="deadline"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <association property="company" javaType="com.recruit.project.recruit.domain.CompanyProfile">
+            <id property="companyId" column="c_company_id"/>
+            <result property="companyName" column="company_name"/>
+            <result property="shortName" column="short_name"/>
+            <result property="industry" column="industry"/>
+            <result property="scale" column="scale"/>
+            <result property="logoUrl" column="logo_url"/>
+            <result property="city" column="c_city"/>
+            <result property="verifyStatus" column="verify_status"/>
+        </association>
+    </resultMap>
+
+    <sql id="selectPositionVo">
+        select p.position_id, p.company_id, p.title, p.category, p.tags, p.salary_range, 
+               p.salary_min, p.salary_max, p.city, p.address, p.education_req, p.experience_req,
+               p.description, p.requirements, p.benefits, p.headcount, p.status, 
+               p.view_count, p.apply_count, p.publish_time, p.deadline, p.create_by, p.create_time,
+               c.company_id as c_company_id, c.company_name, c.short_name, c.industry, 
+               c.scale, c.logo_url, c.city as c_city, c.verify_status
+        from job_position p
+        left join company_profile c on p.company_id = c.company_id
+    </sql>
+
+    <select id="selectPositionList" parameterType="com.recruit.project.recruit.domain.JobPosition" resultMap="PositionResult">
+        <include refid="selectPositionVo"/>
+        where p.del_flag = '0'
+        <if test="companyId != null">
+            and p.company_id = #{companyId}
+        </if>
+        <if test="title != null and title != ''">
+            and p.title like concat('%', #{title}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            and p.status = #{status}
+        </if>
+        <if test="city != null and city != ''">
+            and p.city like concat('%', #{city}, '%')
+        </if>
+        <if test="category != null and category != ''">
+            and p.category = #{category}
+        </if>
+        order by p.publish_time desc
+    </select>
+
+    <select id="searchPositions" resultMap="PositionResult">
+        <include refid="selectPositionVo"/>
+        where p.del_flag = '0' and p.status = '1'
+        <if test="query.title != null and query.title != ''">
+            and p.title like concat('%', #{query.title}, '%')
+        </if>
+        <if test="query.city != null and query.city != ''">
+            and p.city like concat('%', #{query.city}, '%')
+        </if>
+        <if test="query.category != null and query.category != ''">
+            and p.category = #{query.category}
+        </if>
+        <if test="query.educationReq != null and query.educationReq != ''">
+            and p.education_req = #{query.educationReq}
+        </if>
+        <if test="query.experienceReq != null and query.experienceReq != ''">
+            and p.experience_req = #{query.experienceReq}
+        </if>
+        <if test="query.salaryMin != null">
+            and p.salary_max >= #{query.salaryMin}
+        </if>
+        <if test="query.salaryMax != null">
+            and p.salary_min &lt;= #{query.salaryMax}
+        </if>
+        <choose>
+            <when test="orderBy == 'salary'">
+                order by p.salary_max desc, p.publish_time desc
+            </when>
+            <when test="orderBy == 'distance'">
+                order by p.city, p.publish_time desc
+            </when>
+            <otherwise>
+                order by p.publish_time desc
+            </otherwise>
+        </choose>
+    </select>
+
+    <select id="selectPositionById" parameterType="Long" resultMap="PositionResult">
+        <include refid="selectPositionVo"/>
+        where p.position_id = #{positionId} and p.del_flag = '0'
+    </select>
+</mapper>

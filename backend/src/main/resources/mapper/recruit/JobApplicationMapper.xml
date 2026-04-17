@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.recruit.project.recruit.mapper.JobApplicationMapper">
+
+    <resultMap type="com.recruit.project.recruit.domain.JobApplication" id="ApplicationResult">
+        <id property="applicationId" column="application_id"/>
+        <result property="positionId" column="position_id"/>
+        <result property="seekerId" column="seeker_id"/>
+        <result property="resumeId" column="resume_id"/>
+        <result property="status" column="status"/>
+        <result property="applyTime" column="apply_time"/>
+        <result property="hrRemark" column="hr_remark"/>
+        <result property="isCollected" column="is_collected"/>
+        <result property="collectTime" column="collect_time"/>
+        <result property="createTime" column="create_time"/>
+        <association property="seeker" javaType="com.recruit.project.recruit.domain.JobSeekerProfile">
+            <id property="seekerId" column="s_seeker_id"/>
+            <result property="userId" column="s_user_id"/>
+            <result property="realName" column="real_name"/>
+            <result property="gender" column="gender"/>
+            <result property="education" column="education"/>
+            <result property="workYears" column="work_years"/>
+            <result property="currentCity" column="current_city"/>
+            <result property="expectedSalary" column="expected_salary"/>
+            <result property="phone" column="s_phone"/>
+            <result property="email" column="s_email"/>
+            <result property="avatar" column="s_avatar"/>
+        </association>
+        <association property="position" javaType="com.recruit.project.recruit.domain.JobPosition">
+            <id property="positionId" column="p_position_id"/>
+            <result property="title" column="p_title"/>
+            <result property="city" column="p_city"/>
+            <result property="salaryRange" column="p_salary_range"/>
+            <result property="companyId" column="p_company_id"/>
+        </association>
+        <association property="resume" javaType="com.recruit.project.recruit.domain.Resume">
+            <id property="resumeId" column="r_resume_id"/>
+            <result property="title" column="r_title"/>
+            <result property="fileUrl" column="r_file_url"/>
+        </association>
+    </resultMap>
+
+    <sql id="selectApplicationVo">
+        select a.application_id, a.position_id, a.seeker_id, a.resume_id, a.status, 
+               a.apply_time, a.hr_remark, a.is_collected, a.collect_time, a.create_time,
+               s.seeker_id as s_seeker_id, s.user_id as s_user_id, s.real_name, s.gender, 
+               s.education, s.work_years, s.current_city, s.expected_salary, 
+               s.phone as s_phone, s.email as s_email, s.avatar as s_avatar,
+               p.position_id as p_position_id, p.title as p_title, p.city as p_city, 
+               p.salary_range as p_salary_range, p.company_id as p_company_id,
+               r.resume_id as r_resume_id, r.title as r_title, r.file_url as r_file_url
+        from job_application a
+        left join job_seeker_profile s on a.seeker_id = s.seeker_id
+        left join job_position p on a.position_id = p.position_id
+        left join resume r on a.resume_id = r.resume_id
+    </sql>
+
+    <select id="selectBySeekerIdList" resultMap="ApplicationResult">
+        <include refid="selectApplicationVo"/>
+        where a.seeker_id = #{seekerId} and a.del_flag = '0'
+        <if test="status != null and status != ''">
+            and a.status = #{status}
+        </if>
+        order by a.apply_time desc
+    </select>
+
+    <select id="selectByPositionPage" resultMap="ApplicationResult">
+        <include refid="selectApplicationVo"/>
+        where a.del_flag = '0'
+        <if test="companyId != null">
+            and p.company_id = #{companyId}
+        </if>
+        <if test="positionId != null">
+            and a.position_id = #{positionId}
+        </if>
+        <if test="status != null and status != ''">
+            and a.status = #{status}
+        </if>
+        order by a.apply_time desc
+    </select>
+
+    <select id="selectApplicationById" parameterType="Long" resultMap="ApplicationResult">
+        <include refid="selectApplicationVo"/>
+        where a.application_id = #{applicationId} and a.del_flag = '0'
+    </select>
+</mapper>

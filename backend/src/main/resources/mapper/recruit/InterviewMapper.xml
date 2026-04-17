@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.recruit.project.recruit.mapper.InterviewMapper">
+
+    <resultMap type="com.recruit.project.recruit.domain.Interview" id="InterviewResult">
+        <id property="interviewId" column="interview_id"/>
+        <result property="applicationId" column="application_id"/>
+        <result property="interviewTime" column="interview_time"/>
+        <result property="location" column="location"/>
+        <result property="interviewer" column="interviewer"/>
+        <result property="contactInfo" column="contact_info"/>
+        <result property="interviewType" column="interview_type"/>
+        <result property="round" column="round"/>
+        <result property="status" column="status"/>
+        <result property="remark" column="remark"/>
+        <result property="createTime" column="create_time"/>
+        <association property="application" javaType="com.recruit.project.recruit.domain.JobApplication">
+            <id property="applicationId" column="a_application_id"/>
+            <result property="positionId" column="a_position_id"/>
+            <result property="seekerId" column="a_seeker_id"/>
+            <association property="seeker" javaType="com.recruit.project.recruit.domain.JobSeekerProfile">
+                <result property="realName" column="seeker_name"/>
+                <result property="phone" column="seeker_phone"/>
+            </association>
+            <association property="position" javaType="com.recruit.project.recruit.domain.JobPosition">
+                <result property="title" column="position_title"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <sql id="selectInterviewVo">
+        select i.interview_id, i.application_id, i.interview_time, i.location, i.interviewer,
+               i.contact_info, i.interview_type, i.round, i.status, i.remark, i.create_time,
+               a.application_id as a_application_id, a.position_id as a_position_id, a.seeker_id as a_seeker_id,
+               s.real_name as seeker_name, s.phone as seeker_phone,
+               p.title as position_title
+        from interview i
+        left join job_application a on i.application_id = a.application_id
+        left join job_seeker_profile s on a.seeker_id = s.seeker_id
+        left join job_position p on a.position_id = p.position_id
+    </sql>
+
+    <select id="selectInterviewList" resultMap="InterviewResult">
+        <include refid="selectInterviewVo"/>
+        where i.del_flag = '0'
+        <if test="companyId != null">
+            and p.company_id = #{companyId}
+        </if>
+        <if test="status != null and status != ''">
+            and i.status = #{status}
+        </if>
+        order by i.interview_time desc
+    </select>
+
+    <select id="selectInterviewById" parameterType="Long" resultMap="InterviewResult">
+        <include refid="selectInterviewVo"/>
+        where i.interview_id = #{interviewId} and i.del_flag = '0'
+    </select>
+</mapper>

@@ -1,0 +1,840 @@
+// ===================================
+// 企业招聘系统 - 现代化设计系统
+// 参考：LinkedIn、BOSS直聘、猎聘等顶级招聘平台
+// ===================================
+
+// === 色彩体系 ===
+// 主色调 - 专业蓝绿渐变系
+$primary-color: #00A6A6;         // 主色 - 沉稳的青绿色（参考BOSS直聘）
+$primary-light: #00C9B1;         // 主色-浅
+$primary-lighter: #E8F8F5;       // 主色-更浅（背景）
+$primary-dark: #008B8B;          // 主色-深
+
+// 功能色
+$success-color: #52C41A;         // 成功-绿色
+$warning-color: #FAAD14;         // 警告-橙色
+$danger-color: #FF4D4F;          // 危险-红色
+$info-color: #1890FF;            // 信息-蓝色
+
+// 中性色
+$text-primary: #1F2937;          // 主要文字 - 深灰近黑
+$text-regular: #4B5563;          // 常规文字
+$text-secondary: #6B7280;        // 次要文字
+$text-placeholder: #9CA3AF;      // 占位文字
+$text-disabled: #D1D5DB;         // 禁用文字
+
+// 背景色
+$bg-page: #F8FAFC;               // 页面背景 - 极浅灰
+$bg-card: #FFFFFF;               // 卡片背景
+$bg-hover: #F1F5F9;              // 悬停背景
+$bg-active: #E2E8F0;             // 激活背景
+$bg-dark: #1E293B;               // 深色背景（侧边栏）
+$bg-darker: #0F172A;             // 更深背景
+
+// 边框色
+$border-base: #E5E7EB;
+$border-light: #F3F4F6;
+$border-dark: #D1D5DB;
+
+// 薪资高亮色
+$salary-color: #FF6B35;          // 薪资醒目橙红
+
+// === 字体规范 ===
+$font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 
+              Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+
+$font-size-xs: 12px;
+$font-size-sm: 13px;
+$font-size-base: 14px;
+$font-size-md: 15px;
+$font-size-lg: 16px;
+$font-size-xl: 18px;
+$font-size-2xl: 20px;
+$font-size-3xl: 24px;
+$font-size-4xl: 30px;
+
+// === 间距规范 ===
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 12px;
+$spacing-base: 16px;
+$spacing-lg: 20px;
+$spacing-xl: 24px;
+$spacing-2xl: 32px;
+$spacing-3xl: 40px;
+
+// === 圆角规范 ===
+$radius-xs: 4px;
+$radius-sm: 6px;
+$radius-base: 8px;
+$radius-md: 10px;
+$radius-lg: 12px;
+$radius-xl: 16px;
+$radius-2xl: 20px;
+$radius-full: 9999px;
+
+// === 阴影规范 ===
+$shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+$shadow-base: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+$shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+$shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+$shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+$shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+
+// === 过渡动画 ===
+$transition-fast: 0.15s ease;
+$transition-base: 0.2s ease;
+$transition-slow: 0.3s ease;
+$transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ===================================
+// 基础重置样式
+// ===================================
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  color: $text-primary;
+  background-color: $bg-page;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+a {
+  color: $primary-color;
+  text-decoration: none;
+  transition: color $transition-fast;
+  
+  &:hover {
+    color: $primary-dark;
+  }
+}
+
+// ===================================
+// Element Plus 变量覆盖
+// ===================================
+:root {
+  --el-color-primary: #{$primary-color};
+  --el-color-primary-light-3: #{$primary-light};
+  --el-color-primary-light-5: #{mix($primary-color, #fff, 50%)};
+  --el-color-primary-light-7: #{mix($primary-color, #fff, 30%)};
+  --el-color-primary-light-8: #{mix($primary-color, #fff, 20%)};
+  --el-color-primary-light-9: #{$primary-lighter};
+  --el-color-primary-dark-2: #{$primary-dark};
+  
+  --el-color-success: #{$success-color};
+  --el-color-warning: #{$warning-color};
+  --el-color-danger: #{$danger-color};
+  --el-color-info: #{$info-color};
+  
+  --el-text-color-primary: #{$text-primary};
+  --el-text-color-regular: #{$text-regular};
+  --el-text-color-secondary: #{$text-secondary};
+  --el-text-color-placeholder: #{$text-placeholder};
+  
+  --el-border-color: #{$border-base};
+  --el-border-color-light: #{$border-light};
+  --el-border-radius-base: #{$radius-base};
+  --el-border-radius-small: #{$radius-sm};
+  --el-border-radius-round: #{$radius-full};
+  
+  --el-fill-color-light: #{$bg-hover};
+  --el-bg-color-page: #{$bg-page};
+  
+  --el-box-shadow: #{$shadow-base};
+  --el-box-shadow-light: #{$shadow-sm};
+  --el-box-shadow-lighter: #{$shadow-xs};
+  
+  --el-font-size-base: #{$font-size-base};
+  --el-font-family: #{$font-family};
+}
+
+// ===================================
+// 布局容器
+// ===================================
+.app-container {
+  padding: $spacing-xl;
+  min-height: 100%;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// ===================================
+// 卡片样式
+// ===================================
+.card-box {
+  background: $bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-lg;
+  box-shadow: $shadow-sm;
+  border: 1px solid $border-light;
+  transition: box-shadow $transition-base;
+  
+  &:hover {
+    box-shadow: $shadow-base;
+  }
+}
+
+// ===================================
+// 页面标题
+// ===================================
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-xl;
+  padding-bottom: $spacing-base;
+  border-bottom: 1px solid $border-light;
+  
+  .title {
+    font-size: $font-size-xl;
+    font-weight: 600;
+    color: $text-primary;
+    position: relative;
+    padding-left: $spacing-md;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 20px;
+      background: linear-gradient(180deg, $primary-color, $primary-light);
+      border-radius: $radius-xs;
+    }
+  }
+}
+
+// ===================================
+// 搜索表单
+// ===================================
+.search-form {
+  margin-bottom: $spacing-lg;
+  padding: $spacing-base;
+  background: $bg-hover;
+  border-radius: $radius-base;
+  
+  .el-form-item {
+    margin-bottom: $spacing-md;
+    margin-right: $spacing-base;
+    
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+  
+  .el-input {
+    --el-input-border-radius: #{$radius-base};
+  }
+  
+  .el-select {
+    --el-select-border-radius: #{$radius-base};
+  }
+}
+
+// ===================================
+// 表格样式优化
+// ===================================
+.el-table {
+  --el-table-border-color: #{$border-light};
+  --el-table-header-bg-color: #{$bg-hover};
+  --el-table-row-hover-bg-color: #{$primary-lighter};
+  border-radius: $radius-base;
+  overflow: hidden;
+  
+  th.el-table__cell {
+    background-color: $bg-hover !important;
+    color: $text-primary;
+    font-weight: 600;
+    font-size: $font-size-sm;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  td.el-table__cell {
+    padding: $spacing-md $spacing-base;
+  }
+  
+  .el-table__row {
+    transition: background-color $transition-fast;
+  }
+}
+
+// ===================================
+// 表格操作列
+// ===================================
+.table-operations {
+  .el-button + .el-button {
+    margin-left: $spacing-sm;
+  }
+  
+  .el-button--link {
+    padding: 4px 8px;
+    
+    &:hover {
+      background: $bg-hover;
+      border-radius: $radius-xs;
+    }
+  }
+}
+
+// ===================================
+// 状态标签
+// ===================================
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: $radius-full;
+  font-size: $font-size-xs;
+  font-weight: 500;
+  
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 6px;
+  }
+  
+  &.success {
+    color: $success-color;
+    background: rgba($success-color, 0.1);
+    &::before { background: $success-color; }
+  }
+  &.warning {
+    color: $warning-color;
+    background: rgba($warning-color, 0.1);
+    &::before { background: $warning-color; }
+  }
+  &.danger {
+    color: $danger-color;
+    background: rgba($danger-color, 0.1);
+    &::before { background: $danger-color; }
+  }
+  &.info {
+    color: $text-secondary;
+    background: $bg-hover;
+    &::before { background: $text-secondary; }
+  }
+}
+
+// ===================================
+// 统计卡片 - 现代设计
+// ===================================
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  padding: $spacing-xl;
+  background: $bg-card;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  border: 1px solid $border-light;
+  transition: all $transition-smooth;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+  }
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+  
+  &.blue::before { background: linear-gradient(90deg, $info-color, #69B1FF); }
+  &.green::before { background: linear-gradient(90deg, $success-color, #95DE64); }
+  &.orange::before { background: linear-gradient(90deg, $warning-color, #FFC53D); }
+  &.purple::before { background: linear-gradient(90deg, #722ED1, #B37FEB); }
+  &.primary::before { background: linear-gradient(90deg, $primary-color, $primary-light); }
+  
+  .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-md;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: $spacing-md;
+    
+    .el-icon {
+      font-size: 24px;
+      color: #fff;
+    }
+  }
+  
+  &.blue .stat-icon { background: linear-gradient(135deg, $info-color, #69B1FF); }
+  &.green .stat-icon { background: linear-gradient(135deg, $success-color, #95DE64); }
+  &.orange .stat-icon { background: linear-gradient(135deg, $warning-color, #FFC53D); }
+  &.purple .stat-icon { background: linear-gradient(135deg, #722ED1, #B37FEB); }
+  &.primary .stat-icon { background: linear-gradient(135deg, $primary-color, $primary-light); }
+  
+  .stat-value {
+    font-size: $font-size-4xl;
+    font-weight: 700;
+    color: $text-primary;
+    line-height: 1.2;
+    margin-bottom: $spacing-xs;
+  }
+  
+  .stat-label {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+  }
+  
+  .stat-trend {
+    position: absolute;
+    top: $spacing-lg;
+    right: $spacing-lg;
+    font-size: $font-size-xs;
+    padding: 2px 8px;
+    border-radius: $radius-full;
+    
+    &.up {
+      color: $success-color;
+      background: rgba($success-color, 0.1);
+    }
+    &.down {
+      color: $danger-color;
+      background: rgba($danger-color, 0.1);
+    }
+  }
+}
+
+// ===================================
+// 表单弹窗
+// ===================================
+.form-dialog {
+  .el-dialog {
+    border-radius: $radius-xl;
+  }
+  
+  .el-dialog__header {
+    padding: $spacing-lg $spacing-xl;
+    border-bottom: 1px solid $border-light;
+    margin-right: 0;
+  }
+  
+  .el-dialog__title {
+    font-weight: 600;
+    color: $text-primary;
+  }
+  
+  .el-dialog__body {
+    padding: $spacing-xl;
+  }
+  
+  .el-dialog__footer {
+    padding: $spacing-base $spacing-xl $spacing-lg;
+    border-top: 1px solid $border-light;
+  }
+  
+  .el-form-item__label {
+    font-weight: 500;
+    color: $text-regular;
+  }
+}
+
+// 全局弹窗圆角
+.el-dialog {
+  border-radius: $radius-xl !important;
+  overflow: hidden;
+}
+
+.el-dialog__header {
+  padding: $spacing-lg $spacing-xl !important;
+  border-bottom: 1px solid $border-light;
+}
+
+.el-dialog__body {
+  padding: $spacing-xl !important;
+}
+
+// ===================================
+// 分页容器
+// ===================================
+.pagination-container {
+  display: flex;
+  justify-content: flex-end;
+  padding: $spacing-lg 0 0;
+  
+  .el-pagination {
+    --el-pagination-button-bg-color: #{$bg-card};
+    --el-pagination-hover-color: #{$primary-color};
+    
+    .btn-prev, .btn-next, .el-pager li {
+      border-radius: $radius-sm;
+    }
+  }
+}
+
+// ===================================
+// 空状态
+// ===================================
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-3xl $spacing-xl;
+  
+  .empty-icon {
+    font-size: 80px;
+    color: $border-base;
+    margin-bottom: $spacing-lg;
+  }
+  
+  .empty-title {
+    font-size: $font-size-lg;
+    font-weight: 500;
+    color: $text-primary;
+    margin-bottom: $spacing-sm;
+  }
+  
+  .empty-text {
+    color: $text-secondary;
+    font-size: $font-size-sm;
+  }
+}
+
+// ===================================
+// 加载状态
+// ===================================
+.loading-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid $border-light;
+    border-top-color: $primary-color;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  
+  .loading-text {
+    margin-top: $spacing-base;
+    color: $text-secondary;
+    font-size: $font-size-sm;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ===================================
+// 滚动条美化
+// ===================================
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $border-base;
+  border-radius: $radius-full;
+  
+  &:hover {
+    background: $text-placeholder;
+  }
+}
+
+// ===================================
+// 按钮样式增强
+// ===================================
+.el-button {
+  border-radius: $radius-base;
+  font-weight: 500;
+  transition: all $transition-base;
+  
+  &--primary {
+    background: linear-gradient(135deg, $primary-color, $primary-light);
+    border-color: transparent;
+    
+    &:hover, &:focus {
+      background: linear-gradient(135deg, $primary-dark, $primary-color);
+      border-color: transparent;
+    }
+  }
+}
+
+// ===================================
+// 输入框样式增强
+// ===================================
+.el-input {
+  --el-input-border-radius: #{$radius-base};
+  
+  .el-input__wrapper {
+    transition: all $transition-fast;
+    
+    &:hover {
+      box-shadow: 0 0 0 1px $primary-light inset;
+    }
+    
+    &.is-focus {
+      box-shadow: 0 0 0 1px $primary-color inset, $shadow-sm;
+    }
+  }
+}
+
+// ===================================
+// 标签样式
+// ===================================
+.el-tag {
+  border-radius: $radius-sm;
+  border: none;
+  font-weight: 500;
+  
+  &--info {
+    background: $bg-hover;
+    color: $text-secondary;
+  }
+  
+  &--success {
+    background: rgba($success-color, 0.1);
+    color: $success-color;
+  }
+  
+  &--warning {
+    background: rgba($warning-color, 0.1);
+    color: darken($warning-color, 10%);
+  }
+  
+  &--danger {
+    background: rgba($danger-color, 0.1);
+    color: $danger-color;
+  }
+}
+
+// ===================================
+// 头像样式
+// ===================================
+.el-avatar {
+  --el-avatar-bg-color: linear-gradient(135deg, $primary-color, $primary-light);
+  font-weight: 600;
+}
+
+// ===================================
+// 面包屑样式
+// ===================================
+.el-breadcrumb {
+  .el-breadcrumb__item {
+    .el-breadcrumb__inner {
+      color: $text-secondary;
+      font-weight: 400;
+      
+      &.is-link:hover {
+        color: $primary-color;
+      }
+    }
+    
+    &:last-child .el-breadcrumb__inner {
+      color: $text-primary;
+      font-weight: 500;
+    }
+  }
+}
+
+// ===================================
+// 下拉菜单样式
+// ===================================
+.el-dropdown-menu {
+  border-radius: $radius-lg;
+  border: none;
+  box-shadow: $shadow-lg;
+  padding: $spacing-sm;
+  
+  .el-dropdown-menu__item {
+    border-radius: $radius-sm;
+    padding: $spacing-sm $spacing-base;
+    transition: all $transition-fast;
+    
+    &:hover {
+      background: $primary-lighter;
+      color: $primary-color;
+    }
+  }
+}
+
+// ===================================
+// 消息提示样式
+// ===================================
+.el-message {
+  border-radius: $radius-lg;
+  border: none;
+  box-shadow: $shadow-lg;
+  
+  &--success {
+    background: #F6FFED;
+  }
+  &--warning {
+    background: #FFFBE6;
+  }
+  &--error {
+    background: #FFF2F0;
+  }
+}
+
+// ===================================
+// 工具类
+// ===================================
+.text-primary { color: $text-primary !important; }
+.text-regular { color: $text-regular !important; }
+.text-secondary { color: $text-secondary !important; }
+.text-success { color: $success-color !important; }
+.text-warning { color: $warning-color !important; }
+.text-danger { color: $danger-color !important; }
+.text-salary { color: $salary-color !important; font-weight: 600; }
+
+.bg-primary { background-color: $primary-color !important; }
+.bg-page { background-color: $bg-page !important; }
+.bg-card { background-color: $bg-card !important; }
+
+.rounded-sm { border-radius: $radius-sm !important; }
+.rounded-base { border-radius: $radius-base !important; }
+.rounded-lg { border-radius: $radius-lg !important; }
+.rounded-full { border-radius: $radius-full !important; }
+
+.shadow-sm { box-shadow: $shadow-sm !important; }
+.shadow-base { box-shadow: $shadow-base !important; }
+.shadow-lg { box-shadow: $shadow-lg !important; }
+
+// ===================================
+// 职位卡片专用样式
+// ===================================
+.job-card-modern {
+  background: $bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  border: 1px solid $border-light;
+  transition: all $transition-smooth;
+  cursor: pointer;
+  
+  &:hover {
+    border-color: $primary-light;
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+  
+  .job-title {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: $spacing-sm;
+    
+    &:hover {
+      color: $primary-color;
+    }
+  }
+  
+  .job-salary {
+    font-size: $font-size-lg;
+    font-weight: 700;
+    color: $salary-color;
+  }
+  
+  .job-tags {
+    display: flex;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+    margin: $spacing-md 0;
+    
+    .tag-item {
+      padding: 4px 10px;
+      background: $bg-hover;
+      color: $text-secondary;
+      border-radius: $radius-sm;
+      font-size: $font-size-xs;
+    }
+  }
+  
+  .company-info {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    padding-top: $spacing-md;
+    border-top: 1px solid $border-light;
+    
+    .company-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: $radius-base;
+      object-fit: cover;
+    }
+    
+    .company-name {
+      font-weight: 500;
+      color: $text-primary;
+    }
+    
+    .company-meta {
+      font-size: $font-size-xs;
+      color: $text-secondary;
+    }
+  }
+}
+
+// ===================================
+// 响应式断点
+// ===================================
+$breakpoint-xs: 480px;
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+
+@media (max-width: $breakpoint-md) {
+  .app-container {
+    padding: $spacing-base;
+  }
+  
+  .card-box {
+    padding: $spacing-base;
+  }
+  
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-base;
+    
+    .title {
+      font-size: $font-size-lg;
+    }
+  }
+}
